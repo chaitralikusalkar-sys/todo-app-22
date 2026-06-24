@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    text-align: center;
+
+    /* soft kawaii pastel background */
+    background: linear-gradient(135deg, #ffe6f2, #e6f7ff, #fff0f5);
+    background-size: 300% 300%;
+    animation: bgFlow 12s ease infinite;
+}
+
+/* animated background */
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* title */
+h1 {
+    margin-top: 25px;
+    font-size: 34px;
+    color: #ff4da6;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+
+/* subtitles */
+h3 {
+    color: #444;
+}
+
+/* cute inputs */
+input {
+    padding: 12px;
+    margin: 6px;
+    width: 220px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    transition: 0.3s;
+}
+
+input:focus {
+    transform: scale(1.05);
+    outline: none;
+    box-shadow: 0 6px 18px rgba(255, 105, 180, 0.3);
+}
+
+/* kawaii buttons */
+button {
+    padding: 10px 16px;
+    margin: 6px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: linear-gradient(135deg, #ff7eb3, #ff4da6);
+    color: white;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* task cards (CUTE ANIMATED STYLE) */
+.task {
+    width: 330px;
+    margin: 15px auto;
+    padding: 15px;
+
+    background: white;
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+
+    border-left: 8px solid #ff99cc;
+
+    transition: 0.3s;
+
+    /* entrance animation */
+    animation: popIn 0.4s ease;
+}
+
+/* pop animation */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* hover floating effect */
+.task:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+/* task text */
+.task h3 {
+    color: #ff4da6;
+    margin: 5px 0;
+}
+
+.task p {
+    color: #555;
+    margin: 4px 0;
+}
+
+/* status style */
+.task p:last-child {
+    font-weight: bold;
+}
+
+/* cute action buttons */
+.task button {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 12px;
+}
+
+/* different button colors */
+.task button:nth-child(4) {
+    background: #4da6ff;
+}
+
+.task button:nth-child(5) {
+    background: #ffb84d;
+}
+
+.task button:nth-child(6) {
+    background: #ff4d4d;
+}
+
+/* divider */
+hr {
+    width: 60%;
+    border: none;
+    height: 2px;
+    background: rgba(255, 105, 180, 0.3);
+    margin: 20px auto;
+    border-radius: 10px;
+}

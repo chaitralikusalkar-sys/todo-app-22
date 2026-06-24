@@ -1,0 +1,40 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>✨To-Do List App✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>To-Do List Application</h1>
+
+    -- ADD TASK --
+    <h3>Add Task</h3>
+
+    <input type="text" id="title" placeholder="Task Title">
+    <input type="text" id="description" placeholder="Task Description">
+    <button onclick="addTask()">Add Task</button>
+
+    <hr>
+
+    <!-- UPDATE TASK -->
+    <h3>Update Task</h3>
+
+    <input type="number" id="updateId" placeholder="Enter Task ID">
+    <input type="text" id="updateTitle" placeholder="Enter New Title">
+    <input type="text" id="updateDesc" placeholder="Enter New Description">
+    <button onclick="updateTask()">Update Task</button>
+
+    <hr>
+
+    <!-- TASK LIST -->
+    <h3>All Tasks</h3>
+    <div id="taskList"></div>
+
+    <!-- JS FILE -->
+    <script src="script.js"></script>
+
+</body>
+</html> 
