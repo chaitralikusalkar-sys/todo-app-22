@@ -1,79 +1,79 @@
-# from fastapi import FastAPI
-# from fastapi.middleware.cors import CORSMiddleware
-# from pydantic import BaseModel
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
-# app = FastAPI()
+app = FastAPI()
 
-# # CORS (allow frontend to connect)
-# app.add_middleware(
-#     CORSMiddleware,
-#     allow_origins=["*"],
-#     allow_credentials=True,
-#     allow_methods=["*"],
-#     allow_headers=["*"],
-# )
+# CORS (allow frontend to connect)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-# # In-memory database
-# tasks = []
+# In-memory database
+tasks = []
 
-# # Task model
-# class Task(BaseModel):
-#     title: str
-#     description: str
-
-
-# # CREATE TASK
-# @app.post("/tasks")
-# def create_task(task: Task):
-#     new_task = {
-#         "id": len(tasks) + 1,
-#         "title": task.title,
-#         "description": task.description,
-#         "completed": False
-#     }
-#     tasks.append(new_task)
-#     return {"message": "Task Added", "task": new_task}
+# Task model
+class Task(BaseModel):
+    title: str
+    description: str
 
 
-# # READ TASKS
-# @app.get("/tasks")
-# def get_tasks():
-#     return tasks
+# CREATE TASK
+@app.post("/tasks")
+def create_task(task: Task):
+    new_task = {
+        "id": len(tasks) + 1,
+        "title": task.title,
+        "description": task.description,
+        "completed": False
+    }
+    tasks.append(new_task)
+    return {"message": "Task Added", "task": new_task}
 
 
-# # UPDATE TASK
-# @app.put("/tasks/{task_id}")
-# def update_task(task_id: int, task: Task):
-#     for t in tasks:
-#         if t["id"] == task_id:
-#             t["title"] = task.title
-#             t["description"] = task.description
-#             return {"message": "Task Updated"}
-#     return {"message": "Task Not Found"}
+# READ TASKS
+@app.get("/tasks")
+def get_tasks():
+    return tasks
 
 
-# # MARK COMPLETE
-# @app.patch("/tasks/{task_id}")
-# def mark_complete(task_id: int):
-#     for t in tasks:
-#         if t["id"] == task_id:
-#             t["completed"] = True
-#             return {"message": "Task Completed"}
-#     return {"message": "Task Not Found"}
+# UPDATE TASK
+@app.put("/tasks/{task_id}")
+def update_task(task_id: int, task: Task):
+    for t in tasks:
+        if t["id"] == task_id:
+            t["title"] = task.title
+            t["description"] = task.description
+            return {"message": "Task Updated"}
+    return {"message": "Task Not Found"}
 
 
-# # DELETE TASK
-# @app.delete("/tasks/{task_id}")
-# def delete_task(task_id: int):
-#     for t in tasks:
-#         if t["id"] == task_id:
-#             tasks.remove(t)
-#             return {"message": "Task Deleted"}
-#     return {"message": "Task Not Found"}
+# MARK COMPLETE
+@app.patch("/tasks/{task_id}")
+def mark_complete(task_id: int):
+    for t in tasks:
+        if t["id"] == task_id:
+            t["completed"] = True
+            return {"message": "Task Completed"}
+    return {"message": "Task Not Found"}
+
+
+# DELETE TASK
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id: int):
+    for t in tasks:
+        if t["id"] == task_id:
+            tasks.remove(t)
+            return {"message": "Task Deleted"}
+    return {"message": "Task Not Found"}
 
 
 
-
+# today
 from fastapi import FastAPI
 from typing import Optional
  
